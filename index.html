@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sevara uchun maxsus syurpriz ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #050208;
+      --card: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 77, 141, 0.28);
+      --pink: #ff4d8d;
+      --pink-soft: #ff99be;
+      --lavender: #c084fc;
+      --gold: #fcd34d;
+      --text: #fdf2f8;
+      --muted: rgba(253, 242, 248, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 77, 141, 0.16), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(192, 132, 252, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(20, 8, 28, 0.9), #050208 80%);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(20, 8, 28, 0.72);
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 77, 141, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--pink);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-btn.playing .eq span:nth-child(1) { animation: eq 0.9s infinite ease-in-out; }
+    .music-btn.playing .eq span:nth-child(2) { animation: eq 0.7s infinite 0.15s ease-in-out; }
+    .music-btn.playing .eq span:nth-child(3) { animation: eq 1.0s infinite 0.3s ease-in-out; }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    .progress {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.35s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      box-shadow: 0 0 12px rgba(255, 77, 141, 0.7);
+    }
+
+    .app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 68px 18px 92px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+      scrollbar-width: none;
+    }
+
+    .stage::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .stage-center {
+      width: 100%;
+      max-width: 500px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      opacity: 0.9;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: 0.2px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 46px);
+      background: linear-gradient(135deg, #fff 0%, #ffb3cf 55%, #d8b4fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 77, 141, 0.35));
+    }
+
+    h2 {
+      font-size: clamp(27px, 6.8vw, 36px);
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255, 77, 141, 0.35);
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .glass {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 28px rgba(255, 77, 141, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), #e11d74 55%, var(--lavender));
+      box-shadow: 0 8px 26px rgba(255, 77, 141, 0.42);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+      padding: 11px 20px;
+      font-size: 13px;
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      justify-content: center;
+    }
+
+    /* Stage 1 Hero Heart */
+    .hero-badge {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      background: radial-gradient(circle, rgba(255, 77, 141, 0.28), rgba(192, 132, 252, 0.08));
+      border: 1px solid rgba(255, 77, 141, 0.42);
+      box-shadow: 0 0 38px rgba(255, 77, 141, 0.35);
+      animation: float 3.2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* Stage 2 Envelope */
+    .envelope-wrap {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      margin: 14px auto 8px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #2a0c24, #170618);
+      border: 1px solid rgba(255, 77, 141, 0.5);
+      box-shadow: 0 0 36px rgba(255, 77, 141, 0.28);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(180deg, #ff4d8d, #b81d62);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 14px rgba(255, 77, 141, 0.4));
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff7eb0, #d61c67);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      z-index: 5;
+      box-shadow: 0 0 22px rgba(255, 77, 141, 0.7);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 155px;
+      background: linear-gradient(180deg, #fff5f9, #ffe4ef);
+      color: #3a0d26;
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+      transition: transform 0.85s 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-letter strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #be185d;
+    }
+
+    .envelope-letter p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #5b1838;
+    }
+
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrap.open .envelope-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope-wrap.open .envelope-letter {
+      transform: translateY(-58px);
+      z-index: 6;
+    }
+
+    .mini-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Stage 3 Peony SVG */
+    .flower-stage {
+      position: relative;
+      width: 260px;
+      height: 290px;
+      display: grid;
+      place-items: center;
+      margin: 4px auto;
+    }
+
+    .flower-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 141, 0.36), rgba(192, 132, 252, 0.08) 60%, transparent 75%);
+      filter: blur(18px);
+      opacity: 0;
+      transition: opacity 1.6s ease 1.2s;
+    }
+
+    .stage.active .flower-glow {
+      opacity: 1;
+    }
+
+    .peony-stem {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+    }
+
+    .stage.active .peony-stem {
+      animation: drawStem 1.6s ease-out forwards;
+    }
+
+    @keyframes drawStem {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .peony-leaf {
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.2);
+    }
+
+    .stage.active .peony-leaf.l1 {
+      animation: leafPop 0.9s ease-out 0.7s forwards;
+    }
+
+    .stage.active .peony-leaf.l2 {
+      animation: leafPop 0.9s ease-out 0.95s forwards;
+    }
+
+    @keyframes leafPop {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .peony-bloom {
+      transform-origin: 150px 105px;
+      opacity: 0;
+      transform: scale(0.15);
+    }
+
+    .stage.active .peony-bloom {
+      animation: bloomOpen 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+    }
+
+    @keyframes bloomOpen {
+      0% { opacity: 0; transform: scale(0.15) rotate(-18deg); }
+      45% { opacity: 1; transform: scale(0.65) rotate(4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .petal-ring {
+      transform-origin: 150px 105px;
+      transition: transform 1.6s ease;
+    }
+
+    .stage.active .petal-ring.outer {
+      animation: ringSpread 2.2s ease-out 1.4s forwards;
+    }
+
+    @keyframes ringSpread {
+      0% { transform: scale(0.75); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Stage 4 Letter */
+    .letter-text {
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: rgba(255, 244, 249, 0.92);
+      white-space: pre-line;
+      min-height: 210px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--pink);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Stage 5 Reasons */
+    .reasons-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .reason-card {
+      text-align: left;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 77, 141, 0.24);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stage.active .reason-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stage.active .reason-card:nth-child(1) { transition-delay: 0.08s; }
+    .stage.active .reason-card:nth-child(2) { transition-delay: 0.16s; }
+    .stage.active .reason-card:nth-child(3) { transition-delay: 0.24s; }
+    .stage.active .reason-card:nth-child(4) { transition-delay: 0.32s; }
+    .stage.active .reason-card:nth-child(5) { transition-delay: 0.40s; }
+    .stage.active .reason-card:nth-child(6) { transition-delay: 0.48s; }
+
+    .reason-card:hover, .reason-card:active {
+      border-color: var(--pink);
+      box-shadow: 0 0 22px rgba(255, 77, 141, 0.28);
+    }
+
+    .reason-num {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .reason-card h3 {
+      font-size: 14.5px;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .reason-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Stage 6 Memories */
+    .memories-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .memory-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 77, 141, 0.26);
+      text-align: left;
+    }
+
+    .memory-visual {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.25), rgba(192, 132, 252, 0.22));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memory-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .memory-cap {
+      padding: 11px 12px;
+    }
+
+    .memory-cap h4 {
+      font-size: 13px;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .memory-cap p {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Stage 7 Promises */
+    .promise-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .promise-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .promise-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.26), rgba(192, 132, 252, 0.22));
+      border: 1px solid rgba(255, 77, 141, 0.35);
+    }
+
+    .promise-item h4 {
+      font-size: 14.5px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .promise-item p {
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Stage 8 Finale */
+    .big-heart {
+      font-size: 74px;
+      filter: drop-shadow(0 0 28px rgba(255, 77, 141, 0.85));
+      animation: heartbeat 1.35s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.14); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+
+    .sign-off {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--pink-soft);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <button id="musicBtn" class="music-btn" aria-label="Musiqa">
+    <span class="eq"><span></span><span></span><span></span></span>
+    <span id="musicLabel">Musiqa</span>
+  </button>
+
+  <div class="progress" id="progressDots"></div>
+
+  <main class="app">
+    <!-- 1-bosqich: Kirish -->
+    <section class="stage active" data-stage="0">
+      <div class="stage-center">
+        <div class="hero-badge">💖</div>
+        <span class="eyebrow">Sevara uchun maxsus</span>
+        <h1>Sen uchun yuragimdan kichik bir olam...</h1>
+        <p class="lead">
+          Ba’zan bir inson hayotingga shunchalik sokin kirib keladiki, butun dunyong birdan yorishib ketadi.
+          Sevara, bu sahifaning har bir satri, har bir ohangi va har bir gullashi — faqat sen uchun.
+        </p>
+        <button class="btn" id="startBtn">Syurprizni ochish 🎵</button>
+      </div>
+    </section>
+
+    <!-- 2-bosqich: Konvert -->
+    <section class="stage" data-stage="1">
+      <div class="stage-center">
+        <span class="eyebrow">1-syurpriz · Maxfiy xat</span>
+        <h2>Konvertga bosib ko‘r, Sevara</h2>
+        <div class="envelope-wrap" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">❤</div>
+          <div class="envelope-body"></div>
+          <div class="envelope-letter">
+            <strong>Aziz Sevara</strong>
+            <p>
+              Bu xat oddiy so‘zlardan iborat emas — uning har bir satrida senga bo‘lgan
+              sog‘inchim, mehrim va minnatdorchiligim bor.
+            </p>
+          </div>
+          <div class="mini-hearts" id="miniHearts"></div>
+        </div>
+        <p class="lead" id="envHint">Konvertni ochish uchun ustiga bosing ✨</p>
+      </div>
+    </section>
+
+    <!-- 3-bosqich: Pion guli -->
+    <section class="stage" data-stage="2">
+      <div class="stage-center">
+        <span class="eyebrow">2-syurpriz · Sen kabi nafis</span>
+        <h2>Pion guliday ochilib tur, Sevara</h2>
+        <div class="flower-stage">
+          <div class="flower-glow"></div>
+          <svg viewBox="0 0 300 320" width="260" height="290" fill="none">
+            <defs>
+              <linearGradient id="stemGrad" x1="150" y1="310" x2="150" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14532d" />
+                <stop offset="100%" stop-color="#4ade80" />
+              </linearGradient>
+              <radialGradient id="petalOuter" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ff99c2" />
+                <stop offset="70%" stop-color="#ff3d84" />
+                <stop offset="100%" stop-color="#9d174d" />
+              </radialGradient>
+              <radialGradient id="petalInner" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ffe4f0" />
+                <stop offset="65%" stop-color="#ff7ab0" />
+                <stop offset="100%" stop-color="#db2777" />
+              </radialGradient>
+            </defs>
+
+            <!-- Poya -->
+            <path class="peony-stem" d="M150 308 C148 250, 154 190, 150 112" stroke="url(#stemGrad)" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Barglar -->
+            <g class="peony-leaf l1">
+              <path d="M148 228 C110 218, 86 196, 78 172 C108 174, 134 194, 148 228Z" fill="#22c55e" opacity="0.88" />
+              <path d="M148 228 C116 208, 98 190, 78 172" stroke="#86efac" stroke-width="1.5" opacity="0.7" />
+            </g>
+            <g class="peony-leaf l2">
+              <path d="M152 204 C190 192, 214 170, 224 146 C194 150, 166 170, 152 204Z" fill="#16a34a" opacity="0.92" />
+              <path d="M152 204 C184 186, 202 168, 224 146" stroke="#86efac" stroke-width="1.5" opacity="0.7" />
+            </g>
+
+            <!-- Pion guli -->
+            <g class="peony-bloom">
+              <g class="petal-ring outer">
+                <ellipse cx="150" cy="68" rx="34" ry="44" fill="url(#petalOuter)" opacity="0.92" />
+                <ellipse cx="150" cy="142" rx="32" ry="38" fill="url(#petalOuter)" opacity="0.88" />
+                <ellipse cx="108" cy="105" rx="42" ry="32" fill="url(#petalOuter)" opacity="0.92" />
+                <ellipse cx="192" cy="105" rx="42" ry="32" fill="url(#petalOuter)" opacity="0.92" />
+                <ellipse cx="120" cy="78" rx="34" ry="26" transform="rotate(-38 120 78)" fill="url(#petalOuter)" opacity="0.9" />
+                <ellipse cx="180" cy="78" rx="34" ry="26" transform="rotate(38 180 78)" fill="url(#petalOuter)" opacity="0.9" />
+                <ellipse cx="120" cy="132" rx="32" ry="24" transform="rotate(36 120 132)" fill="url(#petalOuter)" opacity="0.86" />
+                <ellipse cx="180" cy="132" rx="32" ry="24" transform="rotate(-36 180 132)" fill="url(#petalOuter)" opacity="0.86" />
+              </g>
+              <g class="petal-ring mid">
+                <ellipse cx="150" cy="82" rx="24" ry="30" fill="url(#petalInner)" />
+                <ellipse cx="150" cy="128" rx="23" ry="26" fill="url(#petalInner)" />
+                <ellipse cx="126" cy="105" rx="28" ry="22" fill="url(#petalInner)" />
+                <ellipse cx="174" cy="105" rx="28" ry="22" fill="url(#petalInner)" />
+                <ellipse cx="132" cy="88" rx="22" ry="18" transform="rotate(-40 132 88)" fill="#ffc2da" opacity="0.95" />
+                <ellipse cx="168" cy="88" rx="22" ry="18" transform="rotate(40 168 88)" fill="#ffc2da" opacity="0.95" />
+              </g>
+              <circle cx="150" cy="105" r="14" fill="#fde68a" />
+              <circle cx="144" cy="100" r="3" fill="#f59e0b" />
+              <circle cx="156" cy="101" r="3" fill="#f59e0b" />
+              <circle cx="150" cy="110" r="3" fill="#f59e0b" />
+              <circle cx="147" cy="106" r="2.2" fill="#fffbeb" />
+              <circle cx="154" cy="106" r="2.2" fill="#fffbeb" />
+            </g>
+          </svg>
+        </div>
+        <p class="lead">
+          Pion qanchalik ko‘p qatlamli va nafis bo‘lsa, sening qalbing ham shunchalik go‘zal.
+          Har bir yaprog‘ida — senga bo‘lgan bir chiroyli orzuyim yashiringan.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4-bosqich: Katta sevgi maktubi -->
+    <section class="stage" data-stage="3">
+      <div class="stage-center">
+        <span class="eyebrow">3-bosqich · Yuragimdan maktub</span>
+        <h2>Senga aytmoqchi bo‘lganlarim</h2>
+        <div class="glass">
+          <div class="letter-text" id="typedLetter"></div>
+          <div style="margin-top: 14px; text-align: right;">
+            <button class="btn btn-ghost" id="skipTypingBtn">To‘liq o‘qish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-bosqich: 6 sabab -->
+    <section class="stage" data-stage="4">
+      <div class="stage-center">
+        <span class="eyebrow">4-bosqich · Mening haqiqatim</span>
+        <h2>Seni sevishimning 6 sababi</h2>
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <span class="reason-num">01 · ✨</span>
+            <h3>Tabassuming</h3>
+            <p>Birgina jilmayishing butun kunning charchog‘ini bir soniyada unutishga yetadi.</p>
+          </div>
+          <div class="reason-card">
+            <span class="reason-num">02 · 🤍</span>
+            <h3>Samimiyating</h3>
+            <p>Yoningda hech qanday niqobsiz, o‘zim bo‘lib qolishim menga eng katta tinchlik beradi.</p>
+          </div>
+          <div class="reason-card">
+            <span class="reason-num">03 · 🎶</span>
+            <h3>Ovozing sehri</h3>
+            <p>Oddiy «qalaysiz?» degan gaping ham menga eng yoqimli kuydek eshitiladi.</p>
+          </div>
+          <div class="reason-card">
+            <span class="reason-num">04 · 🌙</span>
+            <h3>Tushunishing</h3>
+            <p>Ba’zan aytmagan gaplarimni ham ko‘zlarimdan uqib oladigan yagona insonsan.</p>
+          </div>
+          <div class="reason-card">
+            <span class="reason-num">05 · 🌸</span>
+            <h3>Mayda e’tiboring</h3>
+            <p>Kichkina g‘amxo‘rliklaring ortida qanchalik katta mehr yotganini doim his qilaman.</p>
+          </div>
+          <div class="reason-card">
+            <span class="reason-num">06 · 💖</span>
+            <h3>Shunchaki borliging</h3>
+            <p>Hayotimda Sevara ismli inson borligining o‘zi — menga berilgan eng katta baxt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-bosqich: Xotiralarimiz -->
+    <section class="stage" data-stage="5">
+      <div class="stage-center">
+        <span class="eyebrow">5-bosqich · Qadrli lahzalar</span>
+        <h2>Xotiralarimiz va orzular</h2>
+        <div class="memories-grid">
+          <div class="memory-card">
+            <div class="memory-visual">
+              <!-- Real rasm qo'yish uchun: <img src="rasm1.jpg" alt="Bizning xotira"> -->
+              <span>🌅</span>
+            </div>
+            <div class="memory-cap">
+              <h4>Ilk suhbatlar</h4>
+              <p>Vaqt qanday tez o‘tib ketganini ham sezmay qolgan kunlarimiz.</p>
+            </div>
+          </div>
+          <div class="memory-card">
+            <div class="memory-visual">
+              <!-- Real rasm qo'yish uchun: <img src="rasm2.jpg" alt="Bizning xotira"> -->
+              <span>☕</span>
+            </div>
+            <div class="memory-cap">
+              <h4>Oddiy kunlar</h4>
+              <p>Sen bilan oddiy bir daqiqa ham bayramga aylanib ketadi.</p>
+            </div>
+          </div>
+          <div class="memory-card">
+            <div class="memory-visual">
+              <!-- Real rasm qo'yish uchun: <img src="rasm3.jpg" alt="Bizning xotira"> -->
+              <span>✨</span>
+            </div>
+            <div class="memory-cap">
+              <h4>Sening kulging</h4>
+              <p>Har safar kulganingda dunyoda bundan go‘zal manzara yo‘qdek tuyuladi.</p>
+            </div>
+          </div>
+          <div class="memory-card">
+            <div class="memory-visual">
+              <!-- Real rasm qo'yish uchun: <img src="rasm4.jpg" alt="Bizning xotira"> -->
+              <span>💍</span>
+            </div>
+            <div class="memory-cap">
+              <h4>Kelajagimiz</h4>
+              <p>Hali birga yozadigan eng chiroyli xotiralarimiz oldinda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-bosqich: Va'dalarim -->
+    <section class="stage" data-stage="6">
+      <div class="stage-center">
+        <span class="eyebrow">6-bosqich · Chin dildan</span>
+        <h2>Senga beradigan va’dalarim</h2>
+        <div class="promise-list">
+          <div class="promise-item">
+            <div class="promise-icon">🤝</div>
+            <div>
+              <h4>Har doim tinglash va tushunish</h4>
+              <p>Har qanday vaziyatda ham avval seni tinglashga va qalbingni tushunishga harakat qilaman.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon">🛡️</div>
+            <div>
+              <h4>Qiyin kunlarda yoningda bo‘lish</h4>
+              <p>Faqat quvonchli paytlarda emas, charchagan yoki ranjigan kunlaringda ham sening tayanching bo‘laman.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon">😊</div>
+            <div>
+              <h4>Kulgingni asrash</h4>
+              <p>Yuzingdagi tabassum so‘nmasligi, ko‘zlaring doim quvonchdan porlashi uchun qo‘limdan kelganini qilaman.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon">🌟</div>
+            <div>
+              <h4>Orzularingni qo‘llab-quvvatlash</h4>
+              <p>Har bir maqsading va orzung sari tashlagan qadamingda senga eng katta ishonch va dalda bo‘laman.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-bosqich: Yakuniy izhor -->
+    <section class="stage" data-stage="7">
+      <div class="stage-center">
+        <span class="eyebrow">Yakuniy izhor</span>
+        <div class="big-heart">❤️</div>
+        <h1>Men seni yaxshi ko‘raman, Sevara</h1>
+        <div class="glass">
+          <p class="lead" style="margin: 0 auto; color: #fff;">
+            Men seni shunchaki yaxshi ko‘rmayman — seni qadrlayman, asrayman va har bir ertangi
+            kunimda yoningda ko‘rishni orzu qilaman. Hayotimdagi eng go‘zal syurpriz — bu sensan.
+          </p>
+          <div class="sign-off">Doim sen bilan... 🤍</div>
+        </div>
+        <button class="btn" id="replayBtn">Qayta ko‘rish ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" id="navBar" style="display: none;">
+    <button class="btn btn-ghost" id="prevBtn">← Orqaga</button>
+    <button class="btn" id="nextBtn">Keyingi →</button>
+  </nav>
+
+  <script>
+    const stages = Array.from(document.querySelectorAll('.stage'));
+    const total = stages.length;
+    const progressDots = document.getElementById('progressDots');
+    const navBar = document.getElementById('navBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      progressDots.appendChild(dot);
+    }
+    const dots = Array.from(progressDots.children);
+
+    // Web Audio API romantic melody
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+
+    const melodyNotes = [
+      392.00, 493.88, 587.33, 659.25, 587.33, 493.88,
+      349.23, 440.00, 523.25, 587.33, 523.25, 440.00,
+      329.63, 392.00, 493.88, 523.25, 493.88, 392.00,
+      349.23, 440.00, 523.25, 440.00, 392.00, 329.63
+    ];
+    let noteIdx = 0;
+
+    function playNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isPlaying) return;
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+      musicLabel.textContent = 'Musiqa: On';
+      playNote(melodyNotes[noteIdx % melodyNotes.length]);
+      noteIdx++;
+      musicTimer = setInterval(() => {
+        playNote(melodyNotes[noteIdx % melodyNotes.length]);
+        noteIdx++;
+      }, 620);
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearInterval(musicTimer);
+      musicBtn.classList.remove('playing');
+      musicLabel.textContent = 'Musiqa: Off';
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Typing letter
+    const fullLetter = `Sevara,\n\nBa’zan odam ko‘p narsani his qiladi-yu, lekin hammasini bir necha so‘zga sig‘dirish qiyin bo‘ladi. Bugun senga oddiy bo‘lsa ham chin dildan chiqqan gaplarimni aytmoqchiman.\n\nSen hayotimga kirib kelganingdan beri kunlarim boshqacha rang olgan. Sening tabassuming, muloyim ovozing va samimiyating — eng og‘ir paytlarda ham menga tinchlik va kuch beradigan eng go‘zal tuyg‘u.\n\nHar bir suhbatimiz, har bir kichik hazilimiz va birga o‘tgan har bir lahzamiz uchun senga rahmat. Sen borliging uchun bu dunyo men uchun ancha chiroyliroq.\n\nDoim o‘zingni asra, Sevara. Men esa har doim seni qadrlaydigan va tabassumingni ko‘rishni istaydigan inson bo‘lib yoningda qolaman. ❤️`;
+
+    const typedEl = document.getElementById('typedLetter');
+    const skipTypingBtn = document.getElementById('skipTypingBtn');
+    let typeTimer = null;
+    let typedDone = false;
+
+    function runTyping() {
+      clearInterval(typeTimer);
+      typedEl.innerHTML = '';
+      typedDone = false;
+      skipTypingBtn.style.display = 'inline-flex';
+      let i = 0;
+      typeTimer = setInterval(() => {
+        if (i < fullLetter.length) {
+          typedEl.innerHTML = fullLetter.slice(0, i + 1) + '<span class="cursor"></span>';
+          i++;
+        } else {
+          clearInterval(typeTimer);
+          typedEl.innerHTML = fullLetter;
+          typedDone = true;
+          skipTypingBtn.style.display = 'none';
+        }
+      }, 28);
+    }
+
+    skipTypingBtn.addEventListener('click', () => {
+      clearInterval(typeTimer);
+      typedEl.innerHTML = fullLetter;
+      typedDone = true;
+      skipTypingBtn.style.display = 'none';
+    });
+
+    // Envelope
+    const envelope = document.getElementById('envelope');
+    const envHint = document.getElementById('envHint');
+    const miniHearts = document.getElementById('miniHearts');
+
+    function spawnMiniHearts() {
+      miniHearts.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const span = document.createElement('span');
+        span.textContent = i % 2 === 0 ? '💖' : '✨';
+        span.style.position = 'absolute';
+        span.style.left = (20 + Math.random() * 60) + '%';
+        span.style.bottom = '45%';
+        span.style.fontSize = (14 + Math.random() * 12) + 'px';
+        span.style.transition = `transform ${0.9 + Math.random() * 0.7}s ease-out, opacity 1.4s ease-out`;
+        miniHearts.appendChild(span);
+        requestAnimationFrame(() => {
+          span.style.transform = `translate(${(Math.random() - 0.5) * 90}px, ${-70 - Math.random() * 60}px) scale(1.2)`;
+          span.style.opacity = '0';
+        });
+      }
+    }
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        envHint.textContent = 'Xat ochildi! Endi keyingi bosqichga o‘ting ✨';
+        spawnMiniHearts();
+      } else {
+        envHint.textContent = 'Konvertni ochish uchun ustiga bosing ✨';
+      }
+    });
+
+    function goTo(index) {
+      if (index < 0 || index >= total) return;
+      stages[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = index;
+      stages[current].classList.add('active');
+      stages[current].scrollTop = 0;
+      dots[current].classList.add('active');
+
+      navBar.style.display = current === 0 || current === total - 1 ? 'none' : 'flex';
+      prevBtn.style.visibility = current === 0 ? 'hidden' : 'visible';
+
+      if (current === 3 && !typedDone) {
+        runTyping();
+      }
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      startMusic();
+      goTo(1);
+    });
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      envelope.classList.remove('open');
+      envHint.textContent = 'Konvertni ochish uchun ustiga bosing ✨';
+      typedDone = false;
+      goTo(0);
+    });
+
+    // Floating particles canvas
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    const pts = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 48; i++) {
+      pts.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.4,
+        vy: -0.25 - Math.random() * 0.45,
+        vx: (Math.random() - 0.5) * 0.3,
+        a: 0.25 + Math.random() * 0.55,
+        c: Math.random() > 0.45 ? '255, 77, 141' : '192, 132, 252'
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.c}, ${p.a})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = `rgba(${p.c}, 0.8)`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  </script>
+</body>
+</html>
